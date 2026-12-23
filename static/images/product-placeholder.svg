@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Demo product">
+<rect width="480" height="360" fill="#e9eef3"/>
+<path d="M160 125h160l28 170H132z" fill="#9aafc3"/>
+<path d="M200 130v-34a40 40 0 0 1 80 0v34" fill="none" stroke="#365a7d" stroke-width="12" stroke-linecap="round"/>
+<text x="240" y="330" text-anchor="middle" font-family="sans-serif" font-size="23" fill="#365a7d">DEMO PRODUCT</text>
+</svg>

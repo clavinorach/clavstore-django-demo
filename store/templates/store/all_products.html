@@ -1,0 +1,49 @@
+{% extends "./base.html" %}
+
+{% load static %}
+{% block content %}
+  <div class="album py-5 bg-light">
+    <div class="container">
+      <div class="pb-3 h5" id="allProducts">All Products</div>
+      <hr>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-5 g-3">
+        {% for product in my_products %}
+        <div class="col">
+          <div class="card shadow-sm hover-shadow">
+            <img class="img-fluid" alt="Responsive image" src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/product-placeholder.svg' %}{% endif %}">
+            <div class="card-body">
+              <p class="card-text">
+                <a class="text-info text-decoration-none" href="{{ product.get_absolute_url }}">{{ product.title|capfirst }}</a>
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <h5>$ {{ product.price }}</h5>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#quickViewModal{{ product.id }}">Quick View</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% for product in my_products %}
+  <!-- Quick View Modal -->
+  <div class="modal fade" id="quickViewModal{{ product.id }}" tabindex="-1" aria-labelledby="quickViewModalLabel{{ product.id }}" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="quickViewModalLabel{{ product.id }}">Quick View: {{ product.title }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img class="img-fluid" src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/product-placeholder.svg' %}{% endif %}" alt="{{ product.title }}">
+          <p>{{ product.description }}</p>
+          <p><strong>Price: ${{ product.price }}</strong></p>
+          <a class="btn btn-primary" href="{{ product.get_absolute_url }}">View product</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% endblock %}

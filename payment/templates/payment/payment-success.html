@@ -1,0 +1,8 @@
+{% extends "store/base.html" %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3">Demo order placed</h1>
+  <p>Order #{{ order_id }} was saved locally. No payment was made.</p>
+  <a class="btn btn-primary" href="{% url 'store' %}">Return to the store</a>
+</div>
+{% endblock %}
